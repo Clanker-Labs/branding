@@ -1,0 +1,29 @@
+/**
+ * Porchlight — Tailwind v4 theme block.
+ * Source of truth: Clanker-Labs/branding · brand/palette.md
+ */
+@theme {
+  --color-bg: #101211;
+  --color-bg-raised: #181b19;
+  --color-surface: #181b19;
+  --color-line: #272b28;
+
+  --color-heading: #e9ebe7;
+  --color-body: #a9aea8;
+  --color-muted: #7e847e;
+  --color-faint: #636963;
+
+  --color-accent: #e79a4b;
+  --color-accent-soft: rgba(231, 154, 75, 0.08);
+
+  --color-up: #6fbf8b;
+  --color-warn: #e0b341;
+  --color-down: #d4695f;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Archivo Narrow", "Archivo", ui-sans-serif, sans-serif;
+  --font-prose: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  --ease-swift: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
