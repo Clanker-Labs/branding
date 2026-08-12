@@ -1,24 +1,31 @@
 # The mark
 
-A four-pane window with one pane lit.
+Two brackets holding a lamp.
 
 ![the Porchlight mark](../assets/logo/mark-accent.svg)
 
+**Status:** adopted August 2026, replacing a four-pane window mark. The window
+was too close to the generic "dashboard / layout / app grid" glyph that ships
+in every icon set. See
+[`../research/mark-options.md`](../research/mark-options.md) for the full set
+of alternatives, including two shortlisted options that remain swappable.
+
 ## Why this
 
-It is the palette's thesis drawn in four elements: warm light inside a dark
-shell, and nothing spilling onto the street. Every service in this org binds to
-loopback and is reachable only over the tailnet — the house is lit and the
-curtains are shut.
+It is the palette's thesis in three elements: **a light, contained**. Every
+service in this org binds to loopback and is reachable only over the tailnet.
+The brackets are that boundary and the lamp is the house lit inside it.
 
-It carries a second reading that is equally true. Four panes is a grid of apps
-and one of them is running, which is precisely what the chezmoi dashboard shows
-you. Neither reading is the "correct" one; they are the same claim at different
-scales.
+It also reads as what it looks like — a shell prompt. This org is operated from
+a terminal and a dashboard, its docs are full of `127.0.0.1:8120` and
+`~/apps/chezmoi`, and its wordmark is already set in a condensed industrial
+face. A typographic mark belongs to that world in a way a pictogram doesn't.
+
+Two readings, one claim: something is running, and it is enclosed.
 
 It is deliberately not a robot. "Clanker" is a joke the org tells in words, and
-drawing the joke as a droid head fixes the identity to a gag that stops being
-funny by the third year.
+drawing the joke fixes the identity to a gag that stops being funny by the
+third year.
 
 ## Construction
 
@@ -26,49 +33,57 @@ On a 32 × 32 grid:
 
 | Element | Geometry | Weight |
 | :--- | :--- | :--- |
-| Frame | `rect x 6, y 6, w 20, h 20, rx 3.5` | stroke `1.5`, opacity `0.45` |
-| Mullions | `M16 7 V25` and `M7 16 H25` | stroke `1.2`, opacity `0.3` |
-| Lit pane | `rect x 17.2, y 17.2, w 7.3, h 7.3, rx 1.5` | solid fill |
+| Left bracket | `M12 6.5 H7.5 V25.5 H12` | stroke `2.4`, opacity `0.55` |
+| Right bracket | `M20 6.5 H24.5 V25.5 H20` | stroke `2.4`, opacity `0.55` |
+| Lamp | circle centre `(16, 16)`, r `3.5` | solid fill |
 
-The hierarchy inverts the obvious one: the frame is the weakest element and the
-lit pane is the only solid one. The building is the consequence; the light is
-the subject. The mullions are weaker still, so that at small sizes they fade
-before the frame does and the mark degrades toward "a box with a bright corner"
-rather than toward mush.
+Square corners and butt caps, not rounded — these are monospace brackets, and
+rounding them turns the mark into a soft capsule that loses the terminal
+reference entirely.
 
-The lit pane is the **bottom-right**. Top-right was drawn and reads as a
-notification badge; bottom-left reads as a UI resize handle.
+The hierarchy inverts the obvious one: the brackets are stroked at 55% and the
+lamp is the only solid element. The enclosure is the consequence; the light is
+the subject.
+
+**Proportions were tuned by rendering.** Stroke `2.0` goes weak at 16 px;
+stroke `2.4` holds. Lamp radius `3.9` with tighter brackets was tried and the
+lamp crowds the arms — `3.5` at a `4` unit gap is the balance point.
 
 ## Files
 
 | File | Use |
 | :--- | :--- |
-| `assets/logo/mark-accent.svg` | Default. Amber pane, transparent ground. |
-| `assets/logo/mark-mono.svg` | `currentColor` throughout. Nav bars, buttons, light grounds. |
-| `assets/logo/favicon.svg` | 6 px-radius graphite tile plus the mark, mullions dropped. |
+| `assets/logo/mark-accent.svg` | Default. Amber, transparent ground. |
+| `assets/logo/mark-dark.svg` | Dark grounds via `<img>` (identical to accent; the amber works on both). |
+| `assets/logo/mark-mono.svg` | `currentColor` — **inline only**, see below. |
+| `assets/logo/favicon.svg` | 6 px-radius graphite tile plus the mark, brackets inset. |
 | `assets/logo/mark-lockup.svg` | Mark plus `CLANKER LABS`, horizontal. |
+| `assets/logo/mark-options.png` | Contact sheet: shortlist, rejects, applied uses. |
+
+### `currentColor` does not cross an `<img>` boundary
+
+`mark-mono.svg` renders **black**, not your text colour, when loaded as
+`<img src="mark-mono.svg">` — an image document has no parent to inherit from.
+This was verified by rendering, not assumed. Inline the SVG where you want
+inheritance; use `mark-accent.svg` in a README, where inlining isn't possible.
 
 ## Rules
 
-- **Minimum size** 16 px, verified by rendering rather than by eye — see
-  [`../research/mark-study.md`](../research/mark-study.md). At that size the
-  mullions carry no information, which is why `favicon.svg` removes them
-  instead of shrinking them.
-- **Clear space** at least one pane-width on every side. The frame stroke does
-  not count as clear space.
-- **The pane is always lit.** There is no dark variant. An unlit mark states
-  the opposite of what the org does; disabled states drop opacity on the whole
+- **Minimum size** 16 px, verified by rendering at 16 / 20 / 24 / 32 / 64 /
+  110 on both grounds. The mark was drawn for the small end.
+- **Clear space** at least the lamp radius (`r`) on every side.
+- **The lamp is always lit.** There is no dark variant — it would state the
+  opposite of what the org does. Disabled states drop opacity on the whole
   mark instead.
-- **One pane only.** Two lit panes turns a statement into a pattern and the
-  mark into a loading spinner.
-- **Colour**: amber pane on graphite, or `currentColor` mono. Never a gradient,
-  never a second hue, and never a status colour — the pane is not a health
-  indicator and must not be recoloured green or red to signal state.
-- **On light grounds** (GitHub light mode, printed slides) use `mark-mono.svg`
-  and let it inherit the ink. Amber on white falls to 2.3:1 and reads as a
-  warning.
-- **Don't** rotate it, fill the other three panes, round it into a circle, add a
-  chimney, or set the mark on a photograph.
+- **One lamp.** Two dots between the brackets reads as a loading indicator.
+- **Never fill the brackets** or close them into a full rectangle. Once the
+  enclosure is solid it becomes a button, and the mark is inside every button
+  in the dashboard.
+- **Colour**: amber lamp, brackets in the same hue at reduced opacity, or
+  `currentColor` mono. Never a gradient, never a second hue, and never a status
+  colour — the lamp is not a health indicator.
+- **Don't** rotate it, replace the brackets with parentheses or braces, set the
+  lamp as a ring, or letterspace the brackets apart to hold a word.
 
 ## Wordmark
 

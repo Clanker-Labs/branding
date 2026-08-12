@@ -41,6 +41,21 @@ Full rationale, the accent budget, and measured contrast in
 [`brand/palette.md`](brand/palette.md). Machine-readable copies in
 [`tokens/`](tokens/).
 
+## Mark
+
+`[●]` — two monospace brackets holding a lamp. The palette's thesis in three
+elements: **a light, contained**. It reads as a shell prompt, which is the
+world this org is actually operated from.
+
+It replaced a four-pane window mark that tested fine for legibility but was
+indistinguishable from the generic dashboard / app-grid glyph. Thirteen
+candidates, all rendered at six sizes on both grounds —
+[`research/mark-options.md`](research/mark-options.md) has the shortlist, the
+rejects and what each one turned out to look like. Options B and C are
+complete files and remain swappable.
+
+Construction, sizing and misuse rules in [`brand/logo.md`](brand/logo.md).
+
 ## Type
 
 | Role | Family |
@@ -64,7 +79,8 @@ brand/
 └── voice.md          how the writing sounds
 research/
 ├── palette-study.md  five directions considered, and why four lost
-├── mark-study.md     four concepts, and the 16 px test that decided it
+├── mark-options.md   THE current one — 13 candidates, shortlist, swap guide
+├── mark-study.md     first round (superseded), kept for its rejects
 └── relationship-to-personal-brand.md   sibling, not child
 tokens/
 ├── tokens.css        CSS custom properties

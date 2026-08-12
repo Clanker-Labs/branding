@@ -1,4 +1,10 @@
-# Mark study — August 2026
+# Mark study — August 2026, first round
+
+> **Superseded.** The lit-pane window adopted here was replaced in a second
+> round — a 2 × 2 grid with one cell highlighted is the generic dashboard /
+> app-grid glyph. The current mark and the full option set are in
+> [`mark-options.md`](mark-options.md). This document is kept for the
+> reasoning and for the rejected concepts, which were not redrawn.
 
 Five concepts were drawn. One was adopted, then **cut after rendering**, and
 the replacement is what ships. That sequence is the most useful thing in this
