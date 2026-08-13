@@ -59,6 +59,33 @@ lamp crowds the arms — `3.5` at a `4` unit gap is the balance point.
 | `assets/logo/favicon.svg` | 6 px-radius graphite tile plus the mark, brackets inset. |
 | `assets/logo/mark-lockup.svg` | Mark plus `CLANKER LABS`, horizontal. |
 | `assets/logo/mark-options.png` | Contact sheet: shortlist, rejects, applied uses. |
+| `assets/logo/png/` | Rasterised versions of the above — see below. |
+
+### PNGs
+
+The SVGs remain the source of truth; these exist for the places that cannot
+take one — favicon fallbacks, social cards, app manifests, README hosts that
+strip SVG, and anything that wants a fixed pixel size.
+
+| Pattern | Sizes |
+| :--- | :--- |
+| `mark-accent-<n>.png`, `mark-dark-<n>.png`, `favicon-<n>.png` | 16, 32, 48, 64, 128, 180, 256, 512 |
+| `mark-lockup-h<n>.png` | heights 32, 64, 128, 256 (width follows the 172:32 ratio) |
+| `mark-mono-black-<n>.png`, `mark-mono-white-<n>.png` | 16, 32, 64, 128, 256, 512 |
+
+**`mark-mono` ships as two explicit inks, and that is the interesting one.** The
+SVG is `currentColor`, which a PNG cannot inherit — rasterising it as-is
+silently yields black and quietly discards half the reason the mono variant
+exists. Rather than ship a file whose colour is an accident, the ink is chosen
+and named: `-black` for light grounds, `-white` for dark ones. Verified by
+reading the pixels back, not by eye: (0,0,0) and (255,255,255) respectively.
+
+16 px is included because the mark was drawn for the small end and the rules
+above claim it works there; shipping the raster makes that claim checkable
+rather than aspirational.
+
+Regenerate with `make png` (librsvg). Do not hand-edit anything in `png/` — it
+is output, and the next regeneration will overwrite it.
 
 ### `currentColor` does not cross an `<img>` boundary
 
