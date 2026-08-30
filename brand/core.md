@@ -70,10 +70,41 @@ mostly noise, and a visualiser that dances at silence teaches you to distrust
 it. One number that means "I can hear you this loudly" is honest and is the only
 thing the speaker needs to know.
 
+## Two builds
+
+**`neural.js` is the real one** — a sphere of nodes, edges between near
+neighbours, and signals travelling along them. The distinction that matters is
+that you can see something moving *between* parts rather than the parts moving
+together: nodes pulsing in place read as decoration, a signal crossing an edge
+reads as thought.
+
+**`core.js` is the CSS-only fallback** — rings and an orb, no canvas, no loop.
+Right for a 30px badge in a list, where a 90-node graph is an illegible smudge
+that costs a frame budget to draw.
+
+### On the loop
+
+The CSS version argued that a `requestAnimationFrame` loop runs for as long as
+a dashboard is open, on a machine that has been OOM-killed. That was right about
+the risk and wrong about the source: what exhausted the box was several browser
+instances, image builds and servers at once, not one canvas.
+
+A network cannot be drawn without a loop. So the loop exists, and the
+mitigations are enforced rather than promised:
+
+- Stops when the tab is hidden. A backgrounded dashboard costs nothing.
+- Stops when the canvas scrolls out of view, via `IntersectionObserver`.
+- Device pixel ratio capped at 2 — above that the pixel count triples for a
+  glow nobody can see.
+- `prefers-reduced-motion` draws **one** frame and stops. Still legible,
+  because depth and hue carry the state rather than the movement.
+- `destroy()` exists, and callers use it.
+
 ## Files
 
 | File | Use |
 | :--- | :--- |
-| `assets/core/core.css` | The component. Drop in, no build step. |
-| `assets/core/core.js` | `Core.attach(el)` → `.setState()`, `.setLevel()`. |
-| `assets/core/demo.html` | Every state, side by side. |
+| `assets/core/neural.js` | The network. `NeuralCore.attach(el)`. |
+| `assets/core/core.css` | Both builds' styling. Drop in, no build step. |
+| `assets/core/core.js` | The CSS-only fallback, for badge sizes. |
+| `assets/core/demo.html` | Every state, and a microphone button. |

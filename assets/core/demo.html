@@ -43,6 +43,7 @@
 </div>
 
 <script src="core.js"></script>
+<script src="neural.js"></script>
 <script>
 const SAYS = {
   idle:      "present, not working",
@@ -64,10 +65,10 @@ Core.STATES.forEach(state => {
 const live = document.createElement("div");
 live.className = "clanker-core clanker-core--lg";
 document.getElementById("live").appendChild(live);
-const core = Core.attach(live);
+const core = NeuralCore.attach(live);
 
 const buttons = document.getElementById("buttons");
-Core.STATES.forEach(state => {
+NeuralCore.STATES.forEach(state => {
   const b = document.createElement("button");
   b.textContent = state;
   b.onclick = () => core.setState(state);

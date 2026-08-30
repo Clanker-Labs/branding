@@ -184,3 +184,31 @@
 .clanker-core--sm .clanker-core__ring { opacity: .42; }
 .clanker-core--sm .clanker-core__orb { box-shadow: 0 0 10px 1px currentColor; }
 .clanker-core--lg { --core-size: 320px; }
+
+/* --- the neural core ------------------------------------------------------
+   The canvas variant. Everything visual belongs to neural.js; this only gives
+   the canvas a box and puts a static bloom behind it, because a radial
+   gradient in CSS costs nothing per frame while the same thing drawn in canvas
+   costs a large fill every frame. */
+.clanker-core--neural { position: relative; }
+.clanker-core--neural::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, currentColor 0%, transparent 68%);
+  opacity: .12;
+  pointer-events: none;
+}
+.clanker-core--neural .clanker-core__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+/* The canvas draws the whole thing, so the CSS parts must not double up. */
+.clanker-core--neural .clanker-core__glow,
+.clanker-core--neural .clanker-core__ring,
+.clanker-core--neural .clanker-core__orb,
+.clanker-core--neural .clanker-core__voice { display: none; }
