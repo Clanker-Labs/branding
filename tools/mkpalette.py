@@ -44,7 +44,7 @@ ROW_H = 168
 # left a third of the canvas empty and made the image look like a crop.
 WIDEST = 5
 W = PAD * 2 + WIDEST * (SW + GAP) - GAP
-FD = "Archivo, DejaVu Sans, sans-serif"
+FD = "Space Grotesk, DejaVu Sans, sans-serif"
 FM = "JetBrains Mono, DejaVu Sans Mono, monospace"
 o = []
 

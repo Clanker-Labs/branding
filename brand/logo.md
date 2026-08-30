@@ -136,7 +136,7 @@ inheritance; use `mark-accent.svg` in a README, where inlining isn't possible.
 
 ## Wordmark
 
-`CLANKER LABS` — uppercase, Archivo Narrow 600, tracked `+0.08em`.
+`CLANKER LABS` — uppercase, Space Grotesk 600, tracked `+0.08em`.
 
 The uppercase-condensed setting is borrowed from the silkscreen on the
 equipment this org actually runs: rack ears, PSU labels, port legends. It is
