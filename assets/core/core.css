@@ -1,0 +1,186 @@
+/* The core — a living mark for the surface you talk to.
+ * Clanker-Labs/branding · brand/core.md
+ *
+ * Drop-in: no build step, no dependencies, one custom element's worth of DOM.
+ *
+ * Everything animated here is `transform` or `opacity`, both of which the
+ * compositor handles without touching layout or paint. No `filter: blur()` in
+ * an animation — it re-rasterises every frame and is the most expensive thing
+ * you can put in one. The glow is a static radial-gradient sitting underneath.
+ */
+
+.core {
+  --core-size: 220px;
+
+  /* State hues. Each is a readout, not a decoration — see brand/core.md. */
+  --core-idle: #5fd8e8;
+  --core-listening: #7ef0ff;
+  --core-thinking: #e79a4b;   /* Porchlight's amber, kept: this system's "working" colour */
+  --core-speaking: #f2f6ff;
+  --core-alert: #ff6b6b;
+
+  --core-hue: var(--core-idle);
+  --core-ink: #0a0d12;
+
+  /* One breath. Slow enough to read as alive rather than as a pulse: a heart
+     rate reads as alarm, a breath reads as calm. */
+  --core-breath: 6s;
+  --core-spin: 14s;
+  --core-ease: cubic-bezier(.42, 0, .58, 1);
+
+  /* Voice amplitude, 0..1, written by core.js. Drives the ring while
+     listening and is otherwise ignored. */
+  --core-level: 0;
+
+  position: relative;
+  width: var(--core-size);
+  height: var(--core-size);
+  display: grid;
+  place-items: center;
+  color: var(--core-hue);
+  /* Hue is transitioned, never snapped: a state change you can see happening
+     tells you WHICH way it changed. */
+  transition: color .6s var(--core-ease);
+}
+
+/* --- the glow ------------------------------------------------------------
+   Static. Scaled by the breath rather than blurred per frame. */
+.core__glow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%,
+    currentColor 0%, transparent 62%);
+  opacity: .16;
+  transform: scale(.94);
+  animation: core-breathe var(--core-breath) var(--core-ease) infinite;
+  will-change: transform, opacity;
+}
+
+/* --- rings ---------------------------------------------------------------
+   Three, at different rates. Different rates matter: identical rotation reads
+   as one rigid object, and the point is something composed of parts that
+   move with each other rather than as a block. */
+.core__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: .28;
+  will-change: transform;
+}
+.core__ring--outer {
+  inset: 2%;
+  border-style: solid;
+  opacity: .18;
+  animation: core-spin var(--core-spin) linear infinite;
+  /* A gap in the ring is what makes rotation visible at all. A perfect circle
+     rotating is indistinguishable from a circle standing still. */
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+.core__ring--mid {
+  inset: 16%;
+  opacity: .3;
+  animation: core-spin calc(var(--core-spin) * -0.62) linear infinite;
+  border-bottom-color: transparent;
+}
+.core__ring--inner {
+  inset: 30%;
+  opacity: .5;
+  animation: core-breathe var(--core-breath) var(--core-ease) infinite;
+}
+
+/* --- the orb -------------------------------------------------------------
+   The thing you actually look at while talking. */
+.core__orb {
+  position: relative;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%,
+    #fff 0%, currentColor 42%, color-mix(in oklab, currentColor 55%, var(--core-ink)) 100%);
+  box-shadow: 0 0 24px 2px currentColor;
+  animation: core-breathe var(--core-breath) var(--core-ease) infinite;
+  will-change: transform;
+}
+
+/* --- voice ring ----------------------------------------------------------
+   Only visible while listening. Radius follows amplitude, so silence is a
+   still ring rather than a dancing one — see brand/core.md on why. */
+.core__voice {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0;
+  transform: scale(calc(.8 + var(--core-level) * .5));
+  /* Fast enough to feel connected to your voice, slow enough not to jitter on
+     the noise floor. */
+  transition: transform .12s linear, opacity .3s var(--core-ease);
+  pointer-events: none;
+}
+
+@keyframes core-breathe {
+  0%, 100% { transform: scale(.94); opacity: .78; }
+  50%      { transform: scale(1.04); opacity: 1; }
+}
+@keyframes core-spin { to { transform: rotate(360deg); } }
+
+/* One expansion, then still. See brand/core.md: a repeating alert becomes
+   wallpaper because the eye adapts to periodic motion. */
+@keyframes core-alert-once {
+  0%   { transform: scale(.9);  opacity: 1; }
+  35%  { transform: scale(1.22); opacity: .9; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* --- states -------------------------------------------------------------- */
+.core[data-state="idle"]      { --core-hue: var(--core-idle); }
+
+.core[data-state="listening"] { --core-hue: var(--core-listening); }
+.core[data-state="listening"] .core__voice { opacity: .85; }
+.core[data-state="listening"] .core__glow  { opacity: .26; }
+
+.core[data-state="thinking"]  { --core-hue: var(--core-thinking); }
+/* The breath HOLDS while thinking and only the ring turns. Something that
+   breathes and spins at once reads as agitated; stillness plus one moving part
+   reads as concentration. */
+.core[data-state="thinking"] .core__orb,
+.core[data-state="thinking"] .core__glow { animation-play-state: paused; }
+.core[data-state="thinking"] .core__ring--mid {
+  animation-duration: calc(var(--core-spin) * 0.25);
+  opacity: .6;
+}
+
+.core[data-state="speaking"]  { --core-hue: var(--core-speaking); }
+.core[data-state="speaking"] .core__orb {
+  animation-duration: calc(var(--core-breath) / 5);
+}
+
+.core[data-state="alert"]     { --core-hue: var(--core-alert); }
+.core[data-state="alert"] .core__orb {
+  animation: core-alert-once .9s var(--core-ease) 1 both;
+}
+.core[data-state="alert"] .core__ring--outer,
+.core[data-state="alert"] .core__ring--mid { animation-play-state: paused; }
+
+/* --- reduced motion ------------------------------------------------------
+   Motion stops; hue and brightness do not. State stays legible with nothing
+   moving, which is the accessibility requirement AND what makes the core
+   readable in a screenshot. */
+@media (prefers-reduced-motion: reduce) {
+  .core__glow, .core__ring, .core__orb { animation: none !important; }
+  .core__orb { transform: scale(1); }
+  .core[data-state="thinking"] .core__ring--mid { opacity: .7; }
+}
+
+/* --- size variants -------------------------------------------------------
+   The glow is a fixed proportion of the box, so at badge size it swallows the
+   rings and every state collapses into "a coloured dot". Dimming it back is
+   what keeps the structure legible small — and the structure is what says this
+   is the same object as the big one. */
+.core--sm { --core-size: 88px; }
+.core--sm .core__glow { opacity: .1; }
+.core--sm .core__ring { opacity: .42; }
+.core--sm .core__orb { box-shadow: 0 0 10px 1px currentColor; }
+.core--lg { --core-size: 320px; }
