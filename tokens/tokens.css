@@ -66,8 +66,8 @@
   --ul-down: var(--color-down);
 
   /* Type */
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Archivo Narrow", "Archivo", ui-sans-serif, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-prose: "Source Serif 4", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 

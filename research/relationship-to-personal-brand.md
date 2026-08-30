@@ -17,10 +17,15 @@ related but how visibly.
 > palette is a stronger signal, and Clanker-Labs and Unchained Labs sharing one
 > is a statement that they are the same estate, which they are.
 >
-> One live consequence: [`../brand/typography.md`](../brand/typography.md)
-> rejects Space Grotesk *because* the personal brand uses it. Unchained Labs
-> uses it too. That tension is unresolved and is a type decision, not a colour
-> one.
+> That was followed through on the type side too:
+> [`../brand/typography.md`](../brand/typography.md) used to reject Space
+> Grotesk *because* the personal brand uses it, and Clanker-Labs has now adopted
+> it, since Unchained Labs uses it and this org is part of that estate. So the
+> row below reading "Space Grotesk | Archivo" is history — both columns are
+> Space Grotesk now.
+>
+> The framing that survives is that independence is signalled by which org
+> ships the system, not by which grotesque sets the headings.
 
 ## What is shared
 

@@ -104,8 +104,8 @@ Construction, sizing and misuse rules in [`brand/logo.md`](brand/logo.md).
 
 | Role | Family |
 | :--- | :--- |
-| Display | Archivo 600–700 |
-| Label | Archivo Narrow 600, uppercase, `+0.08em` |
+| Display | Space Grotesk 600–700 |
+| Label | Space Grotesk 600, uppercase, `+0.08em` |
 | Prose | Source Serif 4 400 |
 | Data | JetBrains Mono 400 |
 
