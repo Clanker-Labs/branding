@@ -12,29 +12,33 @@ mark, type, and voice across
 
 If an app's colours drift from this repo, this repo wins.
 
-![Porchlight — palette, status axis, and mark](assets/palette/porchlight.png)
+![Chain Teal — palette, status axis, and mark](assets/palette/chain-teal.png)
 
 ## Two systems, on purpose
 
-**[Porchlight](brand/palette.md)** is for surfaces you *read*: the dashboard,
-the docs, every app card. A graphite ground under one warm lamp — domestic and
-still, because the architecture it describes is a house with the lights on and
-the curtains shut.
+**[The palette](brand/palette.md)** is for surfaces you *read*: the dashboard,
+the docs, every app card. Chain Teal on Midnight Navy, adopted from
+[Unchained-Labs/branding](https://github.com/Unchained-Labs/branding) so the two
+orgs' surfaces — which run on the same box and appear in the same dashboard —
+read as one family rather than as drift.
 
 **[The core](brand/core.md)** is for the one surface you *talk to*. An assistant
 you address by voice needs something to address, and a logo cannot do that job:
 a static mark looks identical whether it is listening, thinking, or has crashed.
 
-They share the amber. "Working" already means amber everywhere in this system,
-so the core's thinking state is Porchlight's accent rather than a second
-working-colour that would make the two disagree about the same fact.
+They share their tokens rather than their look. The core's five state hues are
+*defined as* palette tokens — `idle` is `--color-accent-dim`, `alert` is
+`--color-down` — so the two systems cannot drift apart about what "working" or
+"wrong" looks like. Two of the five read the status axis, which the palette
+otherwise keeps strictly separate from the accent; that exemption is narrow and
+deliberate, because `thinking` and `alert` genuinely *are* status.
 
 ```html
 <link rel="stylesheet" href="assets/core/core.css">
-<div class="core" data-state="idle"></div>
+<div class="clanker-core" data-state="idle"></div>
 <script src="assets/core/core.js"></script>
 <script>
-  const core = Core.attach(".core");
+  const core = Core.attach(".clanker-core");
   core.setState("thinking");
   // while listening: core.listenTo(micStream) drives the ring from amplitude
 </script>
@@ -45,26 +49,37 @@ Open `assets/core/demo.html` for every state side by side.
 
 ## Current brand
 
-**Porchlight** — graphite under a single warm lamp.
-
-Every service here binds to `127.0.0.1` and is reachable only over the tailnet.
-The palette is that architecture drawn out: warm light inside a dark shell, and
-nothing leaking onto the street.
+**Chain Teal on Midnight Navy** — adopted from
+[Unchained-Labs/branding](https://github.com/Unchained-Labs/branding), which
+owns the palette. If the two repos disagree, that one wins.
 
 | Role | Token | Value |
 | :--- | :--- | :--- |
-| Ground | `--color-bg` | `#101211` |
-| Raised surface | `--color-bg-raised` | `#181b19` |
-| Hairline | `--color-line` | `#272b28` |
-| Heading | `--color-heading` | `#e9ebe7` |
-| Body | `--color-body` | `#a9aea8` |
-| Muted | `--color-muted` | `#7e847e` |
-| Faint | `--color-faint` | `#636963` |
-| Accent | `--color-accent` | `#e79a4b` |
+| Ground | `--color-bg` | `#0F1419` |
+| Raised surface | `--color-bg-raised` | `#171D26` |
+| Hairline | `--color-line` | `#232B35` |
+| Heading | `--color-heading` | `#E8EDF2` |
+| Body | `--color-body` | `#A8B3BF` |
+| Muted | `--color-muted` | `#7C8896` |
+| Faint | `--color-faint` | `#5A6673` |
+| Accent | `--color-accent` | `#00D4AA` |
+| Accent dim | `--color-accent-dim` | `#00A888` |
 
-Status is a **separate axis** and never decorative — `--color-up` `#6fbf8b`,
-`--color-warn` `#e0b341`, `--color-down` `#d4695f`. The dashboard's whole job is
+Status is a **separate axis** and never decorative — `--color-up` `#4ADE80`,
+`--color-warn` `#E8B339`, `--color-down` `#E5484D`. The dashboard's whole job is
 answering *is it up?*, so that answer never shares a colour with the brand.
+
+Two rules that are easy to miss and expensive to get wrong: **`--color-down`
+has a raised-surface variant** because it measures 4.73:1 on the ground and has
+no headroom left, and **chart series are a third axis** that avoids both the
+accent and status bands on purpose.
+
+This replaced **Porchlight** (graphite under one warm lamp) in August 2026. That
+palette's reasoning was sound and is kept in
+[`research/palette-study.md`](research/palette-study.md) rather than deleted;
+what changed is that the surfaces a person moves between in a day now span two
+orgs on one machine, and two palettes that adjacent read as drift rather than as
+two brands.
 
 Full rationale, the accent budget, and measured contrast in
 [`brand/palette.md`](brand/palette.md). Machine-readable copies in

@@ -2,7 +2,7 @@
 
 Two brackets holding a lamp.
 
-![the Porchlight mark](../assets/logo/mark-accent.svg)
+![the Clanker Labs mark](../assets/logo/mark-accent.svg)
 
 **Status:** adopted August 2026, replacing a four-pane window mark. The window
 was too close to the generic "dashboard / layout / app grid" glyph that ships
@@ -53,13 +53,35 @@ lamp crowds the arms — `3.5` at a `4` unit gap is the balance point.
 
 | File | Use |
 | :--- | :--- |
-| `assets/logo/mark-accent.svg` | Default. Amber, transparent ground. |
-| `assets/logo/mark-dark.svg` | Dark grounds via `<img>` (identical to accent; the amber works on both). |
+| `assets/logo/mark-accent.svg` | Default. Chain Teal, transparent ground. |
+| `assets/logo/mark-dark.svg` | Dark grounds via `<img>`. Identical to accent. |
+| `assets/logo/mark-light.svg` | **Light grounds** via `<img>` — GitHub's light README. See below. |
 | `assets/logo/mark-mono.svg` | `currentColor` — **inline only**, see below. |
-| `assets/logo/favicon.svg` | 6 px-radius graphite tile plus the mark, brackets inset. |
+| `assets/logo/favicon.svg` | 6 px-radius Midnight Navy tile plus the mark, brackets inset. |
 | `assets/logo/mark-lockup.svg` | Mark plus `CLANKER LABS`, horizontal. |
 | `assets/logo/mark-options.png` | Contact sheet: shortlist, rejects, applied uses. |
 | `assets/logo/png/` | Rasterised versions of the above — see below. |
+
+### Light grounds are a real case, and the old note was wrong
+
+The previous version of this table said the accent "works on both" grounds. It
+was never measured. On white, the old porch amber managed **2.30:1** and Chain
+Teal manages **1.91:1** — both under the 3:1 floor WCAG 1.4.11 sets for
+meaningful graphics, and the brackets at 55% opacity are far worse (1.56 and
+1.49). The mark was quietly illegible in GitHub's light theme the whole time.
+
+`mark-light.svg` fixes it the way the palette fixes links: hold the hue, drop
+the luminance. The lamp becomes `#00604E` (**7.55:1** on white) and the bracket
+opacity goes to **0.61**, because 0.55 of any mid-tone on white lands below the
+floor no matter which hue you pick.
+
+| Ground | File | Lamp | Brackets |
+| :--- | :--- | ---: | ---: |
+| Dark (`#0F1419`) | `mark-accent.svg` / `mark-dark.svg` | 9.69:1 | 3.70:1 |
+| Light (`#FFFFFF`) | `mark-light.svg` | 7.55:1 | 3.07:1 |
+
+If you are placing the mark on a mid-tone that is neither, use
+`mark-mono.svg` inline and let it inherit — that is what `currentColor` is for.
 
 ### PNGs
 
@@ -106,7 +128,7 @@ inheritance; use `mark-accent.svg` in a README, where inlining isn't possible.
 - **Never fill the brackets** or close them into a full rectangle. Once the
   enclosure is solid it becomes a button, and the mark is inside every button
   in the dashboard.
-- **Colour**: amber lamp, brackets in the same hue at reduced opacity, or
+- **Colour**: Chain Teal lamp, brackets in the same hue at reduced opacity, or
   `currentColor` mono. Never a gradient, never a second hue, and never a status
   colour — the lamp is not a health indicator.
 - **Don't** rotate it, replace the brackets with parentheses or braces, set the

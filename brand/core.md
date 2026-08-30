@@ -1,10 +1,10 @@
 # The core — a living mark
 
-**Status:** adopted August 2026, alongside [Porchlight](palette.md) rather than
+**Status:** adopted August 2026, alongside [the palette](palette.md) rather than
 replacing it.
 
-Porchlight is a palette for *rooms*: a graphite ground under one warm lamp,
-domestic and still. It is right for a dashboard you read.
+The palette is for *rooms*: Chain Teal on Midnight Navy, measured and still. It
+is right for a dashboard you read.
 
 The core is for the one surface you **talk to**. An assistant you address by
 voice needs something to address, and a logo cannot do that job — a static mark

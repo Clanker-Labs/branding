@@ -5,6 +5,22 @@ same brief and scored on the same three failure modes.
 
 **Outcome:** Porchlight adopted. Oxide & Zinc kept on file as runner-up.
 
+> **Superseded, August 2026.** Clanker-Labs now uses **Chain Teal on Midnight
+> Navy**, adopted from
+> [Unchained-Labs/branding](https://github.com/Unchained-Labs/branding). See
+> [`../brand/palette.md`](../brand/palette.md) for the current system.
+>
+> This study is kept because none of its reasoning turned out to be wrong. What
+> it did not weigh — because the situation did not exist yet — is that the
+> surfaces a person moves between in a day would come to span two orgs on one
+> machine, in one dashboard, over one tailnet. At that point the deciding
+> question stops being "which palette is best for this org" and becomes "how
+> many palettes can adjacent surfaces carry before they read as drift". The
+> answer is one.
+>
+> The scoring below still stands on its own terms. Read it as a record of how
+> the brief was evaluated, not as a description of what ships.
+
 ## The brief
 
 - **Dark-first.** Every surface is a dashboard or a docs page read next to a
@@ -22,6 +38,9 @@ same brief and scored on the same three failure modes.
 ## Candidates
 
 ### Porchlight — adopted
+
+![the Porchlight palette](../assets/palette/porchlight.png)
+
 
 Graphite `#101211` with a green-biased neutral ramp, under porch amber
 `#e79a4b`.

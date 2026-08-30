@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Clanker Labs mark">
+  <!-- Light grounds. Chain Teal measures 1.91:1 on white and disappears, so
+       this holds the hue and drops the luminance to the palette's light-mode
+       accent, exactly as brand/palette.md does for links. Bracket opacity is
+       0.61 rather than 0.55 because 0.55 of any mid-tone on white lands below
+       the 3:1 graphics floor. -->
+  <g fill="none" stroke="#00604E" stroke-width="2.4" opacity="0.61">
+    <path d="M12 6.5 H7.5 V25.5 H12"/>
+    <path d="M20 6.5 H24.5 V25.5 H20"/>
+  </g>
+  <circle cx="16" cy="16" r="3.5" fill="#00604E"/>
+</svg>

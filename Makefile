@@ -12,3 +12,7 @@ png:
 verify: ## check the rendered PNGs are the sizes and inks they claim
 	docker run --rm -v "$(CURDIR)":/w -w /w python:3-slim sh -c \
 	  'pip install -q pillow && python tools/verify-png.py'
+
+.PHONY: palette-image
+palette-image: ## rebuild the palette hero image from tokens.json
+	docker run --rm -v "$(CURDIR)":/w -w /w debian:bookworm-slim sh tools/render-palette.sh
