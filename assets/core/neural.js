@@ -115,6 +115,12 @@
 
       if (global.IntersectionObserver) {
         this._io = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            // Now it definitely has a box. Re-measure before drawing, in case
+            // the first fit ran against a detached element.
+            this._fit();
+            if (this._reduced) this._draw(0);
+          }
           entries[0].isIntersecting && !document.hidden ? this.start() : this.stop();
         }, { threshold: 0.01 });
         this._io.observe(el);
@@ -129,7 +135,20 @@
     _fit() {
       const dpr = Math.min(global.devicePixelRatio || 1, MAX_DPR);
       const box = this.el.getBoundingClientRect();
-      const size = Math.max(1, Math.min(box.width, box.height));
+      let size = Math.min(box.width, box.height);
+      if (!size) {
+        // Attached before it was in the document, which is the normal case for
+        // a component built and then appended. A detached element measures
+        // zero, the canvas becomes 0x0, and the result is a blank box that
+        // looks like a broken renderer rather than a timing problem.
+        //
+        // Fall back to the declared size, and re-fit when the observer says it
+        // is actually on screen.
+        const declared = parseFloat(
+          getComputedStyle(this.el).getPropertyValue("--core-size"));
+        size = declared || 220;
+      }
+      size = Math.max(1, size);
       this.canvas.width = Math.round(size * dpr);
       this.canvas.height = Math.round(size * dpr);
       this.canvas.style.width = this.canvas.style.height = size + "px";
