@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The core</title>
+<link rel="stylesheet" href="core.css">
+<style>
+  body{margin:0;background:#0a0d12;color:#c9d3e0;
+    font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;
+    display:grid;place-items:center;min-height:100vh;padding:40px 20px}
+  .wrap{max-width:1000px;width:100%}
+  h1{font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:15px;
+    color:#7a8798;margin:0 0 6px;text-align:center}
+  p.lede{text-align:center;color:#5d6a7c;font-size:13.5px;margin:0 0 46px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:34px}
+  figure{margin:0;text-align:center}
+  figcaption{margin-top:16px}
+  .name{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e5edf7}
+  .says{font-size:11.5px;color:#5d6a7c;margin-top:5px;line-height:1.5}
+  .core{margin:0 auto}
+  .controls{margin-top:52px;text-align:center}
+  button{background:none;border:1px solid #24303f;color:#8fa0b4;border-radius:999px;
+    padding:8px 18px;margin:4px;cursor:pointer;font-family:inherit;font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;transition:all .2s}
+  button:hover{border-color:#5fd8e8;color:#7ef0ff}
+  .note{margin-top:34px;color:#4d596a;font-size:12px;text-align:center;line-height:1.7}
+</style></head><body>
+<div class="wrap">
+  <h1>The core</h1>
+  <p class="lede">State is the design. If you cannot name what a movement tells you, it should not be moving.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="controls">
+    <div class="name" style="margin-bottom:12px">drive one</div>
+    <div id="live"></div>
+    <div style="margin-top:20px" id="buttons"></div>
+  </div>
+
+  <p class="note">
+    CSS animation only — no requestAnimationFrame loop, no blur filter.<br>
+    <code>prefers-reduced-motion</code> stops the motion and keeps the colour.
+  </p>
+</div>
+
+<script src="core.js"></script>
+<script>
+const SAYS = {
+  idle:      "present, not working",
+  listening: "hearing you — the ring follows your voice",
+  thinking:  "working; the breath holds and one ring turns",
+  speaking:  "answering",
+  alert:     "moves once, then stops — a repeating alert becomes wallpaper",
+};
+const grid = document.getElementById("grid");
+Core.STATES.forEach(state => {
+  const fig = document.createElement("figure");
+  fig.innerHTML = `<div class="core core--sm" data-state="${state}"></div>
+    <figcaption><div class="name">${state}</div>
+    <div class="says">${SAYS[state]}</div></figcaption>`;
+  grid.appendChild(fig);
+  Core.attach(fig.querySelector(".core"));
+});
+
+const live = document.createElement("div");
+live.className = "core core--lg";
+document.getElementById("live").appendChild(live);
+const core = Core.attach(live);
+
+const buttons = document.getElementById("buttons");
+Core.STATES.forEach(state => {
+  const b = document.createElement("button");
+  b.textContent = state;
+  b.onclick = () => core.setState(state);
+  buttons.appendChild(b);
+});
+const mic = document.createElement("button");
+mic.textContent = "use microphone";
+mic.onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    core.setState("listening").listenTo(stream);
+    mic.textContent = "listening…";
+  } catch (e) { mic.textContent = "mic refused"; }
+};
+buttons.appendChild(mic);
+</script>
+</body></html>

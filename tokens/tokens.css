@@ -44,6 +44,31 @@
   --measure: 68ch;
 
   --ease-swift: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  /* --- the living core -----------------------------------------------------
+   * For the surfaces you TALK to rather than read. Porchlight is a palette for
+   * rooms; these are for an assistant that has to look like it is attending.
+   * See brand/core.md — every hue here is a state readout, not a decoration.
+   *
+   * The thinking hue is Porchlight's amber on purpose: "working" already means
+   * amber everywhere else in this system, and inventing a second working-colour
+   * would make the two systems disagree about the same fact.
+   */
+  --core-idle: #5fd8e8;
+  --core-listening: #7ef0ff;
+  --core-thinking: #e79a4b;
+  --core-speaking: #f2f6ff;
+  --core-alert: #ff6b6b;
+
+  /* A deeper, cooler ground than Porchlight's graphite. The core has to sit on
+   * something that reads as depth rather than as a wall, and Porchlight's green
+   * cast fights a cyan light source. */
+  --core-void: #0a0d12;
+  --core-void-raised: #111721;
+
+  /* One breath. Slow enough to read as alive rather than as a pulse: a heart
+   * rate reads as alarm. */
+  --core-breath: 6s;
 }
 
 /* The label role is a setting, not just a family. */

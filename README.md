@@ -14,6 +14,35 @@ If an app's colours drift from this repo, this repo wins.
 
 ![Porchlight — palette, status axis, and mark](assets/palette/porchlight.png)
 
+## Two systems, on purpose
+
+**[Porchlight](brand/palette.md)** is for surfaces you *read*: the dashboard,
+the docs, every app card. A graphite ground under one warm lamp — domestic and
+still, because the architecture it describes is a house with the lights on and
+the curtains shut.
+
+**[The core](brand/core.md)** is for the one surface you *talk to*. An assistant
+you address by voice needs something to address, and a logo cannot do that job:
+a static mark looks identical whether it is listening, thinking, or has crashed.
+
+They share the amber. "Working" already means amber everywhere in this system,
+so the core's thinking state is Porchlight's accent rather than a second
+working-colour that would make the two disagree about the same fact.
+
+```html
+<link rel="stylesheet" href="assets/core/core.css">
+<div class="core" data-state="idle"></div>
+<script src="assets/core/core.js"></script>
+<script>
+  const core = Core.attach(".core");
+  core.setState("thinking");
+  // while listening: core.listenTo(micStream) drives the ring from amplitude
+</script>
+```
+
+Open `assets/core/demo.html` for every state side by side.
+
+
 ## Current brand
 
 **Porchlight** — graphite under a single warm lamp.
