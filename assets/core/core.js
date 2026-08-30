@@ -11,12 +11,12 @@
   const STATES = ["idle", "listening", "thinking", "speaking", "alert"];
 
   const MARKUP =
-    '<div class="core__glow"></div>' +
-    '<div class="core__ring core__ring--outer"></div>' +
-    '<div class="core__ring core__ring--mid"></div>' +
-    '<div class="core__ring core__ring--inner"></div>' +
-    '<div class="core__voice"></div>' +
-    '<div class="core__orb"></div>';
+    '<div class="clanker-core__glow"></div>' +
+    '<div class="clanker-core__ring clanker-core__ring--outer"></div>' +
+    '<div class="clanker-core__ring clanker-core__ring--mid"></div>' +
+    '<div class="clanker-core__ring clanker-core__ring--inner"></div>' +
+    '<div class="clanker-core__voice"></div>' +
+    '<div class="clanker-core__orb"></div>';
 
   /* How fast the displayed level falls back to zero. Rising is instant and
      falling is smoothed, which matches how hearing works: you notice a sound
@@ -27,8 +27,8 @@
   class Core {
     constructor(el) {
       this.el = el;
-      if (!el.querySelector(".core__orb")) el.innerHTML = MARKUP;
-      el.classList.add("core");
+      if (!el.querySelector(".clanker-core__orb")) el.innerHTML = MARKUP;
+      el.classList.add("clanker-core");
       this._level = 0;
       this._decayTimer = null;
       this.setState(el.dataset.state || "idle");
