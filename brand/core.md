@@ -24,13 +24,27 @@ performing.
 
 ## The five states
 
-| State | Reads as | Motion | Hue |
-| :--- | :--- | :--- | :--- |
-| `idle` | present, not working | one slow breath, ~6s | cyan, dim |
-| `listening` | hearing you | rings expand with your voice | cyan, bright |
-| `thinking` | working, no answer yet | inner ring rotates, breath holds | amber |
-| `speaking` | answering | pulses on the syllables | warm white |
-| `alert` | something needs you | one sharp expansion, then still | red |
+| State | Reads as | Motion | Hue | Unchained token |
+| :--- | :--- | :--- | :--- | :--- |
+| `idle` | present, not working | one slow breath, ~6s | teal, dim | `--ul-accent-dim` `#00A888` |
+| `listening` | hearing you | rings expand with your voice | teal, bright | `--ul-accent` `#00D4AA` |
+| `thinking` | working, no answer yet | inner ring rotates, breath holds | amber | `--ul-warn` `#E8B339` |
+| `speaking` | answering | pulses on the syllables | near-white | `--ul-heading` `#E8EDF2` |
+| `alert` | something needs you | one sharp expansion, then still | red | `--ul-down` `#E5484D` |
+
+The hues are [Unchained Labs'](https://github.com/Unchained-Labs/branding),
+because the core ships inside Unchained surfaces. Both builds read them from
+the live `--core-*` custom properties, so a host page that defines the `--ul-*`
+palette repaints the core without touching this component — and the CSS build
+and the canvas build cannot drift apart, because there is one source for both.
+
+Two states borrow from Unchained's status axis, which that palette otherwise
+keeps strictly separate from the brand accent. The exemption is narrow and
+deliberate: `thinking` and `alert` *are* status — "working" and "wrong" — so
+they are reading the axis rather than colliding with it. `speaking` uses
+heading ink rather than a hue, so the loudest state does not invent a sixth
+colour, and `idle`/`listening` are one hue at two luminances, which is the
+distinction the palette already draws between `accent` and `accent-dim`.
 
 Breathing rather than spinning is the load-bearing choice. A spinner means
 "wait"; a breath means "here". They are different promises, and an assistant

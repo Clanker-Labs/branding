@@ -50,21 +50,31 @@
    * rooms; these are for an assistant that has to look like it is attending.
    * See brand/core.md — every hue here is a state readout, not a decoration.
    *
-   * The thinking hue is Porchlight's amber on purpose: "working" already means
-   * amber everywhere else in this system, and inventing a second working-colour
-   * would make the two systems disagree about the same fact.
+   * These hues are Unchained Labs' (Unchained-Labs/branding `tokens/tokens.css`),
+   * not Porchlight's, because the core ships inside Unchained surfaces — the
+   * chezmoi dashboard, LeClanker, tradesights, selftrade. Porchlight's own
+   * accent above is untouched; the two palettes coexist in this file rather
+   * than one overwriting the other.
+   *
+   * Only `thinking` and `alert` come off Unchained's status axis, and both
+   * genuinely encode status: "working" and "wrong". `speaking` is heading ink
+   * rather than a hue, so the loudest state does not invent a sixth colour.
+   * `idle` and `listening` are the same Chain Teal at two luminances, which is
+   * the distinction the palette already draws between accent and accent-dim.
+   *
+   * core.css consumes these through `var(--ul-*, <literal>)`, so a host page
+   * that defines the full Unchained palette repaints the core for free.
    */
-  --core-idle: #5fd8e8;
-  --core-listening: #7ef0ff;
-  --core-thinking: #e79a4b;
-  --core-speaking: #f2f6ff;
-  --core-alert: #ff6b6b;
+  --core-idle: #00A888;      /* --ul-accent-dim */
+  --core-listening: #00D4AA; /* --ul-accent */
+  --core-thinking: #E8B339;  /* --ul-warn */
+  --core-speaking: #E8EDF2;  /* --ul-heading */
+  --core-alert: #E5484D;     /* --ul-down */
 
-  /* A deeper, cooler ground than Porchlight's graphite. The core has to sit on
-   * something that reads as depth rather than as a wall, and Porchlight's green
-   * cast fights a cyan light source. */
-  --core-void: #0a0d12;
-  --core-void-raised: #111721;
+  /* Unchained's ground and raised surface. The core needs something that reads
+   * as depth rather than as a wall, and the midnight navy is already that. */
+  --core-void: #0F1419;        /* --ul-bg */
+  --core-void-raised: #171D26; /* --ul-bg-raised */
 
   /* One breath. Slow enough to read as alive rather than as a pulse: a heart
    * rate reads as alarm. */

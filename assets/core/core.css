@@ -12,15 +12,26 @@
 .clanker-core {
   --core-size: 220px;
 
-  /* State hues. Each is a readout, not a decoration — see brand/core.md. */
-  --core-idle: #5fd8e8;
-  --core-listening: #7ef0ff;
-  --core-thinking: #e79a4b;   /* Porchlight's amber, kept: this system's "working" colour */
-  --core-speaking: #f2f6ff;
-  --core-alert: #ff6b6b;
+  /* State hues. Each is a readout, not a decoration — see brand/core.md.
+   *
+   * Every hue defers to an Unchained Labs token and falls back to that token's
+   * literal value. A host page that defines the `--ul-*` palette therefore
+   * repaints the core for free; a page that defines nothing still gets the
+   * documented default rather than an unstyled element. The fallbacks are the
+   * measured values from Unchained-Labs/branding `tokens/tokens.css` — if you
+   * change one here, change it there first.
+   *
+   * Only `thinking` and `alert` borrow from the status axis, and both genuinely
+   * encode status ("working" / "wrong"). `speaking` is heading ink rather than
+   * a hue, so the loudest state does not invent a sixth colour. */
+  --core-idle:      var(--ul-accent-dim, #00A888);
+  --core-listening: var(--ul-accent,     #00D4AA);
+  --core-thinking:  var(--ul-warn,       #E8B339);
+  --core-speaking:  var(--ul-heading,    #E8EDF2);
+  --core-alert:     var(--ul-down,       #E5484D);
 
   --core-hue: var(--core-idle);
-  --core-ink: #0a0d12;
+  --core-ink: var(--ul-bg, #0F1419);
 
   /* One breath. Slow enough to read as alive rather than as a pulse: a heart
      rate reads as alarm, a breath reads as calm. */

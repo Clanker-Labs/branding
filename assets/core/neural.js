@@ -28,13 +28,47 @@
 (function (global) {
   "use strict";
 
+  /* Hue fallbacks mirror core.css, which mirrors Unchained-Labs/branding
+     `tokens/tokens.css`. They are only reached when the host page defines no
+     palette at all — see resolveHues() below, which prefers the live
+     `--core-*` custom properties so the canvas build and the CSS build of the
+     same component can never disagree about what colour "thinking" is. */
   const STATES = {
-    idle:      { hue: [95, 216, 232],  spin: 0.075, rate: 0.85, glow: 0.90, jitter: 0.10 },
-    listening: { hue: [126, 240, 255], spin: 0.110, rate: 2.20, glow: 1.15, jitter: 0.16 },
-    thinking:  { hue: [231, 154, 75],  spin: 0.300, rate: 4.20, glow: 1.10, jitter: 0.30 },
-    speaking:  { hue: [235, 244, 255], spin: 0.100, rate: 2.20, glow: 1.00, jitter: 0.22 },
-    alert:     { hue: [255, 107, 107], spin: 0.030, rate: 0.30, glow: 1.00, jitter: 0.05 },
+    idle:      { hue: [0, 168, 136],   spin: 0.075, rate: 0.85, glow: 0.90, jitter: 0.10 },
+    listening: { hue: [0, 212, 170],   spin: 0.110, rate: 2.20, glow: 1.15, jitter: 0.16 },
+    thinking:  { hue: [232, 179, 57],  spin: 0.300, rate: 4.20, glow: 1.10, jitter: 0.30 },
+    speaking:  { hue: [232, 237, 242], spin: 0.100, rate: 2.20, glow: 1.00, jitter: 0.22 },
+    alert:     { hue: [229, 72, 77],   spin: 0.030, rate: 0.30, glow: 1.00, jitter: 0.05 },
   };
+
+  /* Accepts the two forms getComputedStyle actually hands back for a custom
+     property: the literal hex an author wrote, or an rgb()/rgba() string when
+     the browser resolved it. Returns null on anything else rather than a
+     black triple, so a typo falls back to the documented hue instead of
+     silently painting the core invisible against its own background. */
+  function parseColour(str) {
+    if (!str) return null;
+    const s = str.trim();
+    let m = /^#([0-9a-f]{3})$/i.exec(s);
+    if (m) return [0, 1, 2].map((i) => parseInt(m[1][i] + m[1][i], 16));
+    m = /^#([0-9a-f]{6})(?:[0-9a-f]{2})?$/i.exec(s);
+    if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+    m = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(s);
+    if (m) return [1, 2, 3].map((i) => Math.round(parseFloat(m[i])));
+    return null;
+  }
+
+  /* Read the state hues off the element once it is in the document and
+     carrying `.clanker-core`, so it inherits whatever `--ul-*` palette the
+     host page defines. */
+  function resolveHues(el) {
+    const cs = global.getComputedStyle(el);
+    const out = {};
+    for (const name of Object.keys(STATES)) {
+      out[name] = parseColour(cs.getPropertyValue("--core-" + name)) || STATES[name].hue;
+    }
+    return out;
+  }
 
   const NODES = 88;          // enough to read as a network, few enough to stay cheap
   const NEIGHBOURS = 4;      // edges per node before dedup
@@ -102,6 +136,10 @@
       this._last = 0;
       this._raf = null;
 
+      // Resolved after the class is on the element and it is in the DOM, so
+      // the cascade has actually run; before setState, which consumes it.
+      this._hues = resolveHues(el);
+
       this.setState(el.dataset.state || "idle");
       this._fit();
 
@@ -163,7 +201,9 @@
         return this;
       }
       this.el.dataset.state = state;
-      const next = STATES[state];
+      const next = Object.assign({}, STATES[state], {
+        hue: (this._hues && this._hues[state]) || STATES[state].hue,
+      });
       // Transitioned rather than snapped, so a state change is something you
       // can SEE happening and therefore know the direction of.
       this._target = next;
