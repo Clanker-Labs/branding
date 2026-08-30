@@ -6,7 +6,7 @@ out=assets/logo/png
 mkdir -p "$out"
 
 # Square marks. 16 is the documented minimum; 512 covers a store/social tile.
-for src in mark-accent mark-dark favicon; do
+for src in mark-accent mark-dark mark-light favicon; do
   for size in 16 32 48 64 128 180 256 512; do
     rsvg-convert -w "$size" -h "$size" "assets/logo/$src.svg" -o "$out/$src-${size}.png"
   done

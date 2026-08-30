@@ -17,7 +17,8 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "assets", "logo", "png")
 LOCKUP_RATIO = 172 / 32
 
 EXPECTED_INK = {"black": (0, 0, 0), "white": (255, 255, 255)}
-ACCENT = (231, 154, 75)  # #e79a4b
+ACCENT = (0, 212, 170)        # #00D4AA, Chain Teal — dark grounds
+ACCENT_LIGHT = (0, 96, 78)    # #00604E, the light-ground variant
 
 
 def mean_opaque(path):
@@ -65,6 +66,10 @@ def main():
                 problems.append(f"{name}: ink is {mean}, expected {rgb}")
         if name.startswith("mark-accent-") and not close(mean, ACCENT, tolerance=4):
             problems.append(f"{name}: accent is {mean}, expected ~{ACCENT}")
+        # The light variant exists precisely BECAUSE it is a different ink; if
+        # it renders as the dark accent, the fix silently did not ship.
+        if name.startswith("mark-light-") and not close(mean, ACCENT_LIGHT, tolerance=4):
+            problems.append(f"{name}: light accent is {mean}, expected ~{ACCENT_LIGHT}")
 
     print(f"checked {len(files)} PNGs")
     for problem in problems:

@@ -1,24 +1,27 @@
 /**
- * Porchlight — Tailwind v4 theme block.
+ * Clanker-Labs — Tailwind v4 theme block.
  * Source of truth: Clanker-Labs/branding · brand/palette.md
+ * Palette upstream: Unchained-Labs/branding · tokens/tokens.css
  */
 @theme {
-  --color-bg: #101211;
-  --color-bg-raised: #181b19;
-  --color-surface: #181b19;
-  --color-line: #272b28;
+  --color-bg: #0F1419;
+  --color-bg-raised: #171D26;
+  --color-surface: #171D26;
+  --color-line: #232B35;
 
-  --color-heading: #e9ebe7;
-  --color-body: #a9aea8;
-  --color-muted: #7e847e;
-  --color-faint: #636963;
+  --color-heading: #E8EDF2;
+  --color-body: #A8B3BF;
+  --color-muted: #7C8896;
+  --color-faint: #5A6673;
 
-  --color-accent: #e79a4b;
-  --color-accent-soft: rgba(231, 154, 75, 0.08);
+  --color-accent: #00D4AA;
+  --color-accent-dim: #00A888;
+  --color-accent-soft: rgba(0, 212, 170, 0.08);
 
-  --color-up: #6fbf8b;
-  --color-warn: #e0b341;
-  --color-down: #d4695f;
+  --color-up: #4ADE80;
+  --color-warn: #E8B339;
+  --color-down: #E5484D;
+  --color-down-raised: #DE7D80;
 
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-label: "Archivo Narrow", "Archivo", ui-sans-serif, sans-serif;

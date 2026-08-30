@@ -6,6 +6,22 @@ related but how visibly.
 
 **Decision: sibling, not child.** Shared structure, no shared surface colour.
 
+> **Partly superseded, August 2026.** Clanker-Labs adopted
+> [Unchained Labs'](https://github.com/Unchained-Labs/branding) Chain Teal, so
+> "no shared surface colour" now holds against the *personal* brand but not
+> against Unchained Labs — those two are deliberately the same palette.
+>
+> The sibling-not-child framing still holds for the relationship this document
+> is actually about. What it gets wrong in hindsight is treating colour
+> independence as the thing that signals independence; the org that ships the
+> palette is a stronger signal, and Clanker-Labs and Unchained Labs sharing one
+> is a statement that they are the same estate, which they are.
+>
+> One live consequence: [`../brand/typography.md`](../brand/typography.md)
+> rejects Space Grotesk *because* the personal brand uses it. Unchained Labs
+> uses it too. That tension is unresolved and is a type decision, not a colour
+> one.
+
 ## What is shared
 
 The *system* is shared, deliberately, because it is a good system and because

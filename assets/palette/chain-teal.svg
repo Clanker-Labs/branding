@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="1006" viewBox="0 0 784 1006" role="img" aria-label="Clanker-Labs palette">
+  <rect width="784" height="1006" fill="#0F1419"/>
+  <g transform="translate(48,42) scale(1.25)">
+  <g fill="none" stroke="#00D4AA" stroke-width="2.4" opacity="0.55">
+    <path d="M12 6.5 H7.5 V25.5 H12"/>
+    <path d="M20 6.5 H24.5 V25.5 H20"/>
+  </g>
+  <circle cx="16" cy="16" r="3.5" fill="#00D4AA"/>
+</g>
+  <text x="100" y="70" fill="#E8EDF2" font-family="Archivo, DejaVu Sans, sans-serif" font-size="15" font-weight="700" letter-spacing="2.2" text-anchor="start">CLANKER-LABS</text>
+  <text x="100" y="88" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">Chain Teal · v2.0.0 · dark-only</text>
+  <text x="736" y="70" fill="#5A6673" font-family="Archivo, DejaVu Sans, sans-serif" font-size="9" font-weight="600" letter-spacing="1.6" text-anchor="end">upstream</text>
+  <text x="736" y="88" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">Unchained-Labs/branding</text>
+  <text x="48" y="134" fill="#5A6673" font-family="Archivo, DejaVu Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="start">SURFACES</text>
+  <rect x="48" y="150" width="128" height="76" rx="6" fill="#0F1419" stroke="#232B35"/>
+  <text x="48" y="246" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">bg</text>
+  <text x="48" y="262" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#0F1419</text>
+  <rect x="188" y="150" width="128" height="76" rx="6" fill="#171D26" stroke="#232B35"/>
+  <text x="188" y="246" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">bgRaised</text>
+  <text x="188" y="262" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#171D26</text>
+  <rect x="328" y="150" width="128" height="76" rx="6" fill="#232B35" stroke="#232B35"/>
+  <text x="328" y="246" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">line</text>
+  <text x="328" y="262" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#232B35</text>
+  <text x="48" y="302" fill="#5A6673" font-family="Archivo, DejaVu Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="start">INK</text>
+  <rect x="48" y="318" width="128" height="76" rx="6" fill="#E8EDF2" stroke="#232B35"/>
+  <text x="48" y="414" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">heading</text>
+  <text x="48" y="430" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#E8EDF2</text>
+  <text x="176" y="430" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">15.71:1</text>
+  <rect x="188" y="318" width="128" height="76" rx="6" fill="#A8B3BF" stroke="#232B35"/>
+  <text x="188" y="414" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">body</text>
+  <text x="188" y="430" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#A8B3BF</text>
+  <text x="316" y="430" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">8.70:1</text>
+  <rect x="328" y="318" width="128" height="76" rx="6" fill="#7C8896" stroke="#232B35"/>
+  <text x="328" y="414" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">muted</text>
+  <text x="328" y="430" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#7C8896</text>
+  <text x="456" y="430" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">5.13:1</text>
+  <rect x="468" y="318" width="128" height="76" rx="6" fill="#5A6673" stroke="#232B35"/>
+  <text x="468" y="414" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">faint</text>
+  <text x="468" y="430" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#5A6673</text>
+  <text x="596" y="430" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">3.16:1</text>
+  <text x="48" y="470" fill="#5A6673" font-family="Archivo, DejaVu Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="start">ACCENT</text>
+  <rect x="48" y="486" width="128" height="76" rx="6" fill="#00D4AA" stroke="#232B35"/>
+  <text x="48" y="582" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">accent</text>
+  <text x="48" y="598" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#00D4AA</text>
+  <text x="176" y="598" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">9.69:1</text>
+  <rect x="188" y="486" width="128" height="76" rx="6" fill="#00A888" stroke="#232B35"/>
+  <text x="188" y="582" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">accentDim</text>
+  <text x="188" y="598" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#00A888</text>
+  <text x="316" y="598" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">6.13:1</text>
+  <text x="48" y="638" fill="#5A6673" font-family="Archivo, DejaVu Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="start">STATUS — A SEPARATE AXIS</text>
+  <rect x="48" y="654" width="128" height="76" rx="6" fill="#4ADE80" stroke="#232B35"/>
+  <text x="48" y="750" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">up</text>
+  <text x="48" y="766" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#4ADE80</text>
+  <text x="176" y="766" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">10.62:1</text>
+  <rect x="188" y="654" width="128" height="76" rx="6" fill="#E8B339" stroke="#232B35"/>
+  <text x="188" y="750" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">warn</text>
+  <text x="188" y="766" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#E8B339</text>
+  <text x="316" y="766" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">9.64:1</text>
+  <rect x="328" y="654" width="128" height="76" rx="6" fill="#E5484D" stroke="#232B35"/>
+  <text x="328" y="750" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">down</text>
+  <text x="328" y="766" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#E5484D</text>
+  <text x="456" y="766" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">4.73:1</text>
+  <rect x="468" y="654" width="128" height="76" rx="6" fill="#DE7D80" stroke="#232B35"/>
+  <text x="468" y="750" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">downRaised</text>
+  <text x="468" y="766" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#DE7D80</text>
+  <text x="596" y="766" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">6.48:1</text>
+  <text x="48" y="806" fill="#5A6673" font-family="Archivo, DejaVu Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="start">THE CORE — STATE READOUTS</text>
+  <rect x="48" y="822" width="128" height="76" rx="6" fill="#00A888" stroke="#232B35"/>
+  <text x="48" y="918" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">idle</text>
+  <text x="48" y="934" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#00A888</text>
+  <text x="176" y="934" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">6.13:1</text>
+  <rect x="188" y="822" width="128" height="76" rx="6" fill="#00D4AA" stroke="#232B35"/>
+  <text x="188" y="918" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">listening</text>
+  <text x="188" y="934" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#00D4AA</text>
+  <text x="316" y="934" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">9.69:1</text>
+  <rect x="328" y="822" width="128" height="76" rx="6" fill="#E8B339" stroke="#232B35"/>
+  <text x="328" y="918" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">thinking</text>
+  <text x="328" y="934" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#E8B339</text>
+  <text x="456" y="934" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">9.64:1</text>
+  <rect x="468" y="822" width="128" height="76" rx="6" fill="#E8EDF2" stroke="#232B35"/>
+  <text x="468" y="918" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">speaking</text>
+  <text x="468" y="934" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#E8EDF2</text>
+  <text x="596" y="934" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">15.71:1</text>
+  <rect x="608" y="822" width="128" height="76" rx="6" fill="#E5484D" stroke="#232B35"/>
+  <text x="608" y="918" fill="#A8B3BF" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="500" letter-spacing="0" text-anchor="start">alert</text>
+  <text x="608" y="934" fill="#7C8896" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0.0" text-anchor="start">#E5484D</text>
+  <text x="736" y="934" fill="#5A6673" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end">4.73:1</text>
+  <text x="48" y="978" fill="#5A6673" font-family="Archivo, DejaVu Sans, sans-serif" font-size="11" font-weight="400" letter-spacing="0.0" text-anchor="start">Accent 168°, status-pass 142° — 26° apart. Status is never encoded in colour alone.</text>
+</svg>
